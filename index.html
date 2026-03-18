@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skydive Booking Center BéniMellal - Morocco - Vivez l'expérience de chute libre ultime! Saison 2026 ouverte! Réservez maintenant.">
+    <meta name="keywords" content="skydiving, parachutisme, BéniMellal, Morocco, saut en parachute, expérience">
+    <meta name="author" content="Skydive Experience">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Skydive Experience | Maroc - BéniMellal">
+    <meta property="og:description" content="Une expérience de chute libre inoubliable au Maroc. Saison 2026 ouverte!">
+    <meta property="og:type" content="website">
+    <title>Skydive Experience | Maroc - BéniMellal 🪂</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        yellow: {
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        },
+                        forest: '#228B22',
+                        dark: '#0A0A0A',
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.6) 100%);
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(234, 179, 8, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(234, 179, 8, 0.8); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .floating-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #EAB308;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .trust-badge {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.1);
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.5);
+        }
+        
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #EAB308, transparent);
+            height: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .parallax-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-white overflow-x-hidden">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/95 backdrop-blur-md border-b border-yellow-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-3xl">🪂</span>
+                    <span class="font-heading font-bold text-xl md:text-2xl tracking-wider text-white">
+                        SKYDIVE <span class="text-yellow-400">EXPERIENCE</span>
+                    </span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="nav-link text-white hover:text-yellow-400 transition-colors font-medium">Accueil</a>
+                    <a href="#apropos" class="nav-link text-white hover:text-yellow-400 transition-colors font-medium">À Propos</a>
+                    <a href="#services" class="nav-link text-white hover:text-yellow-400 transition-colors font-medium">Services</a>
+                    <a href="#galerie" class="nav-link text-white hover:text-yellow-400 transition-colors font-medium">Galerie</a>
+                    <a href="#contact" class="nav-link text-white hover:text-yellow-400 transition-colors font-medium">Contact</a>
+                    <a href="tel:0669812212" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-6 py-2 rounded-full transition-all hover:scale-105">
+                        <i class="fas fa-phone mr-2"></i>Réserver
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-dark/98 border-t border-yellow-500/20">
+            <div class="px-4 py-4 space-y-4">
+                <a href="#accueil" class="block text-white hover:text-yellow-400 py-2 text-lg">Accueil</a>
+                <a href="#apropos" class="block text-white hover:text-yellow-400 py-2 text-lg">À Propos</a>
+                <a href="#services" class="block text-white hover:text-yellow-400 py-2 text-lg">Services</a>
+                <a href="#galerie" class="block text-white hover:text-yellow-400 py-2 text-lg">Galerie</a>
+                <a href="#contact" class="block text-white hover:text-yellow-400 py-2 text-lg">Contact</a>
+                <a href="tel:0669812212" class="block bg-yellow-500 text-black font-bold py-3 rounded-full text-center mt-4">
+                    <i class="fas fa-phone mr-2"></i>Appeler Maintenant
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="accueil" class="relative min-h-screen flex items-center justify-center">
+        <div class="absolute inset-0">
+            <img src="Swiss Skydive.jpg" alt="Skydiving Experience" class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="inline-block bg-forest text-white px-4 py-2 rounded-full text-sm font-bold mb-6 float-animation">
+                ☀️ Saison 2026 Ouverte! 🪂
+            </div>
+            
+            <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-shadow leading-tight">
+                VIVEZ L'EXPÉRIENCE<br>
+                <span class="text-yellow-400">DE CHUTE LIBRE</span><br>
+                ULTIME AU MAROC
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto font-light">
+                Élevez-vous au-dessus des nuages et découvrez le Maroc comme jamais auparavant. 
+                Une aventure inoubliable vous attend!
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#contact" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-10 py-4 rounded-full text-lg transition-all hover:scale-105 pulse-glow">
+                    <i class="fas fa-rocket mr-2"></i>Réserver Mon Saut
+                </a>
+                <a href="tel:0669812212" class="border-2 border-white text-white hover:bg-white hover:text-black font-bold px-10 py-4 rounded-full text-lg transition-all">
+                    <i class="fas fa-phone mr-2"></i>0669 812 212
+                </a>
+            </div>
+            
+            <div class="mt-12 flex justify-center gap-8 text-center">
+                <div class="trust-badge px-6 py-3 rounded-xl">
+                    <p class="text-3xl font-bold text-yellow-400">100%</p>
+                    <p class="text-sm text-gray-300">Sûr & Certifié</p>
+                </div>
+                <div class="trust-badge px-6 py-3 rounded-xl">
+                    <p class="text-3xl font-bold text-yellow-400">⭐⭐⭐⭐⭐</p>
+                    <p class="text-sm text-gray-300">+500 Clients</p>
+                </div>
+                <div class="trust-badge px-6 py-3 rounded-xl">
+                    <p class="text-3xl font-bold text-yellow-400">15+</p>
+                    <p class="text-sm text-gray-300">Ans d'Expérience</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#apropos" class="text-white text-3xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="apropos" class="py-20 md:py-32 bg-gradient-to-b from-dark to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="slide-left">
+                    <span class="text-yellow-400 font-bold tracking-widest text-sm uppercase">À Propos</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 mb-6">
+                        Pourquoi Choisir<br><span class="text-yellow-400">Skydive Experience?</span>
+                    </h2>
+                    
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                        Bienvenue chez <strong class="text-white">Skydive Experience</strong>, votre destination n°1 pour une expérience 
+                        de parachutisme inoubliable au cœur du Maroc. Situé à BéniMellal, nous vous offrons 
+                        une vue spectaculaire sur les montagnes de l'Atlas et les plaines fertiles du Tadla.
+                    </p>
+                    
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        Notre équipe d'instructeurs certifiés avec plus de <strong class="text-yellow-400">15 ans d'expérience</strong> 
+                        garantit votre sécurité tout en vous faisant vivre des moments de pure liberté. 
+                        Que vous soyez débutant ou expérimenté, nous avons le saut parfait pour vous!
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-dark/50 border border-yellow-500/30 rounded-xl p-4 text-center card-hover">
+                            <i class="fas fa-shield-alt text-3xl text-yellow-400 mb-2"></i>
+                            <p class="font-bold">Équipement Premium</p>
+                            <p class="text-sm text-gray-400">Matériel certifié</p>
+                        </div>
+                        <div class="bg-dark/50 border border-yellow-500/30 rounded-xl p-4 text-center card-hover">
+                            <i class="fas fa-user-tie text-3xl text-yellow-400 mb-2"></i>
+                            <p class="font-bold">Instructeurs Pros</p>
+                            <p class="text-sm text-gray-400">Certifiés & Expérimentés</p>
+                        </div>
+                        <div class="bg-dark/50 border border-yellow-500/30 rounded-xl p-4 text-center card-hover">
+                            <i class="fas fa-eye text-3xl text-yellow-400 mb-2"></i>
+                            <p class="font-bold">Panorama Unique</p>
+                            <p class="text-sm text-gray-400">Vue sur l'Atlas</p>
+                        </div>
+                        <div class="bg-dark/50 border border-yellow-500/30 rounded-xl p-4 text-center card-hover">
+                            <i class="fas fa-heart text-3xl text-red-500 mb-2"></i>
+                            <p class="font-bold">Passion</p>
+                            <p class="text-sm text-gray-400">L'amour du métier</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slide-right">
+                    <div class="relative">
+                        <img src="download (2).jpg" alt="Sky diving instructor" class="rounded-2xl shadow-2xl w-full">
+                        <div class="absolute -bottom-6 -right-6 bg-yellow-500 text-black p-6 rounded-xl shadow-xl hidden md:block">
+                            <p class="text-4xl font-bold">15+</p>
+                            <p class="font-semibold">Ans d'Expérience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="section-divider"></div>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-20 md:py-32 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-yellow-400 font-bold tracking-widest text-sm uppercase">Nos Services</span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4">
+                    Des Expériences Pour<br><span class="text-yellow-400">Tous Les Niveaux</span>
+                </h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">
+                    Que vous soyez un débutant curieux ou un parachutiste chevronné, 
+                    nous avons l'aventure parfaite pour vous.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-dark to-gray-800 rounded-2xl overflow-hidden card-hover fade-in border border-gray-700">
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-cloud text-3xl text-yellow-400"></i>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold mb-4">Premier Saut Découverte</h3>
+                        <p class="text-gray-400 mb-6">
+                            Votre première fois? Parfait! Un accompagnement personnalisé pour 
+                            une expérience sécurisée et inoubliable. Includes formation complète.
+                        </p>
+                        <ul class="space-y-2 text-gray-300 mb-6">
+                            <li><i class="fas fa-check text-yellow-400 mr-2"></i>Formation au sol incluse</li>
+                            <li><i class="fas fa-check text-yellow-400 mr-2"></i>Instructeur dédié</li>
+                            <li><i class="fas fa-check text-yellow-400 mr-2"></i>Équipement complet</li>
+                            <li><i class="fas fa-check text-yellow-400 mr-2"></i>Photos & Vidéos</li>
+                        </ul>
+                        <a href="#contact" class="block text-center bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-3 rounded-full transition-all">
+                            Réserver Maintenant
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-dark to-gray-800 rounded-2xl overflow-hidden card-hover fade-in border-2 border-yellow-500 relative">
+                    <div class="absolute top-0 left-0 right-0 bg-yellow-500 text-black text-center py-2 font-bold text-sm">
+                        ⭐ LE PLUS POPULAIRE
+                    </div>
+                    <div class="p-8 pt-12">
+                        <div class="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-wind text-3xl text-yellow-400"></i>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold mb-4">Saut en Tandem</h3>
+                        <p class="text-gray-400 mb-6">
+                            Vivez la chute libre avec un instructor expert! 45 secondes de liberté 
+                            absolue à plus de 4000 mètres d'altitude. L'expérience ultime!
+                        </p>
+                        <ul class="space-y-2 text-gray-300 mb-6">
+                            <li><i class="fas fa-check text-yellow-400 mr-2"></i>4000+ mètres d'altitude</li>
+                            <li><i class="fas fa-check text-yellow-400 mr-2"></i>45 secondes de chute libre</li>
+                            <li><i class="fas fa-check text-yellow-400 mr-2"></i>6-7 minutes de vol</li>
+                            <li><i class="fas fa-check text-yellow-400 mr-2"></i>Certificat de saut</li>
+                        </ul>
+                        <a href="#contact" class="block text-center bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-3 rounded-full transition-all">
+                            Réserver Maintenant
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-dark to-gray-800 rounded-2xl overflow-hidden card-hover fade-in border border-gray-700">
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-forest/20 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-graduation-cap text-3xl text-green-400"></i>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold mb-4">Formation UPT</h3>
+                        <p class="text-gray-400 mb-6">
+                            Devenez parachutiste indépendant! Notre programme de formation 
+                            complet vous guidera de zéro à votre premier saut solo.
+                        </p>
+                        <ul class="space-y-2 text-gray-300 mb-6">
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>Formation théorique</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>Sauts progressions</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>Certification reconnue</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>Équipe dédiée</li>
+                        </ul>
+                        <a href="#contact" class="block text-center bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-full transition-all">
+                            Nous Contacter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Section -->
+    <section class="py-16 bg-yellow-500 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-black rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-black rounded-full translate-x-1/3 translate-y-1/3"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <p class="text-5xl md:text-6xl font-bold text-black mb-2">500+</p>
+                    <p class="text-black/70 font-semibold">Sauts Réalisés</p>
+                </div>
+                <div class="fade-in">
+                    <p class="text-5xl md:text-6xl font-bold text-black mb-2">100%</p>
+                    <p class="text-black/70 font-semibold">Sécurité Garantie</p>
+                </div>
+                <div class="fade-in">
+                    <p class="text-5xl md:text-6xl font-bold text-black mb-2">5⭐</p>
+                    <p class="text-black/70 font-semibold">Avis Clients</p>
+                </div>
+                <div class="fade-in">
+                    <p class="text-5xl md:text-6xl font-bold text-black mb-2">0</p>
+                    <p class="text-black/70 font-semibold">Accidents</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="galerie" class="py-20 md:py-32 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-yellow-400 font-bold tracking-widest text-sm uppercase">Galerie</span>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4">
+                    Vivez L'Aventure<br><span class="text-yellow-400">En Images</span>
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="gallery-item rounded-xl overflow-hidden col-span-2 md:col-span-1 row-span-2">
+                    <img src="Swiss Skydive.jpg" alt="Skydiving experience" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="download (2).jpg" alt="Instructor" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="Screenshot 2026-03-18 133811.png" alt="Sky diving" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden col-span-2 md:col-span-1">
+                    <img src="Swiss Skydive.jpg" alt="Parachute" class="w-full h-64 w-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden bg-gradient-to-br from-yellow-500/20 to-forest/20 flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <p class="text-6xl mb-2">🪂</p>
+                        <p class="font-heading text-xl font-bold">Prochaine Étape?</p>
+                        <p class="text-gray-400">C'est TON tour!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://www.instagram.com/skydiving_experience/" target="_blank" class="inline-flex items-center gap-3 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white font-bold px-8 py-4 rounded-full hover:scale-105 transition-all">
+                    <i class="fab fa-instagram text-2xl"></i>
+                    Voir Plus Sur Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-20 md:py-32 bg-gradient-to-b from-dark to-gray-900 relative">
+        <div class="absolute inset-0 opacity-5">
+            <img src="download (2).jpg" alt="" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="slide-left">
+                    <span class="text-yellow-400 font-bold tracking-widest text-sm uppercase">Contact</span>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 mb-6">
+                        Prêt Pour<br><span class="text-yellow-400">L'Aventure?</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-8">
+                        Remplissez le formulaire et nous vous contacterons sur WhatsApp 
+                        pour organiser votre saut inoubliable!
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <a href="tel:0669812212" class="flex items-center gap-4 bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 hover:bg-yellow-500/20 transition-all">
+                            <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-black text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Appelez-nous</p>
+                                <p class="font-bold text-xl">0669 812 212</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://www.instagram.com/skydiving_experience/" target="_blank" class="flex items-center gap-4 bg-pink-500/10 border border-pink-500/30 rounded-xl p-4 hover:bg-pink-500/20 transition-all">
+                            <div class="w-12 h-12 bg-gradient-to-br from-purple-600 via-pink-500 to-orange-500 rounded-full flex items-center justify-center">
+                                <i class="fab fa-instagram text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Suivez-nous</p>
+                                <p class="font-bold">@skydiving_experience</p>
+                            </div>
+                        </a>
+                        
+                        <div class="flex items-center gap-4 bg-green-500/10 border border-green-500/30 rounded-xl p-4">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Notre Emplacement</p>
+                                <p class="font-bold">BéniMellal, Maroc 🇲🇦</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slide-right">
+                    <div class="bg-dark/80 backdrop-blur-lg rounded-2xl p-8 border border-yellow-500/20">
+                        <h3 class="font-heading text-2xl font-bold mb-6 text-center">
+                            🚨 Envoyez-Nous Un Message!
+                        </h3>
+                        
+                        <form id="contactForm" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Votre Nom Complet *</label>
+                                <input type="text" id="name" required 
+                                    class="w-full bg-gray-800/50 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 transition-all"
+                                    placeholder="Entrez votre nom">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Numéro WhatsApp *</label>
+                                <input type="tel" id="phone" required 
+                                    class="w-full bg-gray-800/50 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 transition-all"
+                                    placeholder="06 XX XX XX XX">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Type de Saut</label>
+                                <select id="service" 
+                                    class="w-full bg-gray-800/50 border border-gray-700 rounded-xl px-4 py-3 text-white transition-all">
+                                    <option value="tandem">Saut en Tandem</option>
+                                    <option value="decouverte">Premier Saut Découverte</option>
+                                    <option value="formation">Formation UPT</option>
+                                    <option value="autre">Autre / Information</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Date Souhaitée</label>
+                                <input type="date" id="date" 
+                                    class="w-full bg-gray-800/50 border border-gray-700 rounded-xl px-4 py-3 text-white transition-all">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Message (Optionnel)</label>
+                                <textarea id="message" rows="3" 
+                                    class="w-full bg-gray-800/50 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 transition-all resize-none"
+                                    placeholder="Des questions ou commentaires?"></textarea>
+                            </div>
+                            
+                            <button type="submit" 
+                                class="w-full bg-green-500 hover:bg-green-400 text-white font-bold py-4 rounded-xl text-lg transition-all hover:scale-[1.02] flex items-center justify-center gap-3">
+                                <i class="fab fa-whatsapp text-2xl"></i>
+                                Envoyer sur WhatsApp
+                            </button>
+                        </form>
+                        
+                        <p class="text-center text-gray-400 text-sm mt-4">
+                            <i class="fas fa-lock mr-1"></i>
+                            Vos données restent confidentielles
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="py-16 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 fade-in">
+                <span class="text-yellow-400 font-bold tracking-widest text-sm uppercase">Localisation</span>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold mt-4">
+                    Trouvez-Nous À <span class="text-yellow-400">BéniMellal</span>
+                </h2>
+            </div>
+            
+            <div class="rounded-2xl overflow-hidden border-2 border-yellow-500/30 h-[400px] fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53251.75485931435!2d-6.6055!3d32.3373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda3865eb7732e05%3A0x7f0c6b6c8b8b8b8b!2sB%C3%A9ni%20Mellal%2C%20Morocco!5e0!3m2!1sfr!2sma!4v1700000000000!5m2!1sfr!2sma" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="grayscale hover:grayscale-0 transition-all duration-500">
+                </iframe>
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="https://www.google.com/maps/dir//Béni+Mellal,+Morocco" target="_blank" 
+                    class="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-8 py-4 rounded-full transition-all">
+                    <i class="fas fa-directions"></i>
+                    Itinéraire vers BéniMellal
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-yellow-500 via-yellow-400 to-yellow-500 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 left-1/4 w-32 h-32 bg-black rounded-full"></div>
+            <div class="absolute bottom-0 right-1/4 w-48 h-48 bg-black rounded-full"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="font-heading text-3xl md:text-5xl font-bold text-black mb-4">
+                💥 Une Fois Dans Sa Vie!
+            </h2>
+            <p class="text-black/80 text-lg md:text-xl mb-8 font-medium">
+                Ne laissez pas cette opportunité passer. Votre aventure vous attend à BéniMellal!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:0669812212" class="bg-black hover:bg-gray-900 text-white font-bold px-10 py-4 rounded-full text-lg transition-all hover:scale-105 inline-flex items-center justify-center gap-3">
+                    <i class="fas fa-phone"></i>
+                    Appelez: 0669 812 212
+                </a>
+                <a href="#contact" class="bg-white/20 hover:bg-white text-black font-bold px-10 py-4 rounded-full text-lg transition-all border-2 border-black inline-flex items-center justify-center gap-3">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-3xl">🪂</span>
+                        <span class="font-heading font-bold text-xl text-white">
+                            SKYDIVE <span class="text-yellow-400">EXPERIENCE</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400">
+                        Votre destination pour une expérience de parachutisme 
+                        inoubliable au cœur du Maroc.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-white">Liens Rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#accueil" class="text-gray-400 hover:text-yellow-400 transition-colors">Accueil</a></li>
+                        <li><a href="#apropos" class="text-gray-400 hover:text-yellow-400 transition-colors">À Propos</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-yellow-400 transition-colors">Services</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-yellow-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-white">Suivez-Nous</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/skydiving_experience/" target="_blank" 
+                            class="w-10 h-10 bg-gradient-to-br from-purple-600 via-pink-500 to-orange-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="tel:0669812212" 
+                            class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                            <i class="fas fa-phone text-black"></i>
+                        </a>
+                        <a href="https://wa.me/212669812212" 
+                            class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    © 2026 Skydive Experience - BéniMellal, Maroc. Tous droits réservés.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Floating Call Button -->
+    <a href="tel:0669812212" class="floating-btn bg-yellow-500 hover:bg-yellow-400 text-black w-16 h-16 rounded-full flex items-center justify-center shadow-lg pulse-glow">
+        <i class="fas fa-phone text-2xl"></i>
+    </a>
+    
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/212669812212?text=Bonjour!%20Je%20souhaite%20réserver%20un%20saut%20en%20parachute!" target="_blank" 
+        class="floating-btn bg-green-500 hover:bg-green-400 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg" 
+        style="bottom: 100px;">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+    
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+        
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in, .slide-left, .slide-right').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+        
+        // WhatsApp Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').options[document.getElementById('service').selectedIndex].text;
+            const date = document.getElementById('date').value;
+            const message = document.getElementById('message').value;
+            
+            let whatsappMessage = `🪂 *NOUVELLE RÉSERVATION - SKYDIVE EXPERIENCE*\n\n`;
+            whatsappMessage += `*Nom:* ${name}\n`;
+            whatsappMessage += `*Téléphone:* ${phone}\n`;
+            whatsappMessage += `*Type de Saut:* ${service}\n`;
+            if (date) {
+                whatsappMessage += `*Date Souhaitée:* ${date}\n`;
+            }
+            if (message) {
+                whatsappMessage += `*Message:* ${message}\n`;
+            }
+            whatsappMessage += `\n⏰ Envoyé depuis le site web`;
+            
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappURL = `https://wa.me/212669812212?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    </script>
+</body>
+</html>
